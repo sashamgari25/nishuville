@@ -119,6 +119,13 @@ export default function AlbumDetailPage() {
 
               <span className="track-title">
                 {track.title}
+
+                {Array.isArray(track.featuredArtists) &&
+                    track.featuredArtists.length > 0 && (
+                    <span className="track-features">
+                        {' '}feat. {track.featuredArtists.join(', ')}
+                    </span>
+                )}
               </span>
 
               <span className="track-rating">
