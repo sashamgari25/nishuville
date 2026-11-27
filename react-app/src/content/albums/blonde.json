@@ -1,0 +1,77 @@
+{
+  "id": "blonde",
+  "title": "Blonde",
+  "artist": "Frank Ocean",
+  "holisticRating": 9.75,
+  "cover": "/assets/blonde.jpg",
+  "tracks": [
+    {
+      "title": "Nikes",
+      "rating": 9.7
+    },
+    {
+      "title": "Ivy",
+      "rating": 10
+    },
+    {
+      "title": "Pink + White",
+      "rating": 9.8
+    },
+    {
+      "title": "Be Yourself",
+      "rating": null
+    },
+    {
+      "title": "Solo",
+      "rating": 9.8
+    },
+    {
+      "title": "Skyline To",
+      "rating": 9.3
+    },
+    {
+      "title": "Self Control",
+      "rating": 10
+    },
+    {
+      "title": "Good Guy",
+      "rating": 9.1
+    },
+    {
+      "title": "Nights",
+      "rating": 10
+    },
+    {
+      "title": "Solo (Reprise)",
+      "rating": 9.3
+    },
+    {
+      "title": "Pretty Sweet",
+      "rating": 9
+    },
+    {
+      "title": "Facebook Story",
+      "rating": null
+    },
+    {
+      "title": "Close to You",
+      "rating": 9.2
+    },
+    {
+      "title": "White Ferrari",
+      "rating": 10
+    },
+    {
+      "title": "Seigfried",
+      "rating": 10
+    },
+    {
+      "title": "Godspeed",
+      "rating": 9.9
+    },
+    {
+      "title": "Futura Free",
+      "rating": 9.5
+    }
+  ]
+}

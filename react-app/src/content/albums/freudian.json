@@ -1,0 +1,49 @@
+{
+  "id": "freudian",
+  "title": "Freudian",
+  "artist": "Daniel Caesar",
+  "holisticRating": 9.35,
+  "cover": "/assets/freudian.jpg",
+  "tracks": [
+    {
+      "title": "Get You",
+      "rating": 10
+    },
+    {
+      "title": "Best Part",
+      "rating": 9.9
+    },
+    {
+      "title": "Hold Me Down",
+      "rating": 9.6
+    },
+    {
+      "title": "Neu Roses (Transgressor's Song)",
+      "rating": 9
+    },
+    {
+      "title": "Loose",
+      "rating": 8.7
+    },
+    {
+      "title": "We Find Love",
+      "rating": 9.5
+    },
+    {
+      "title": "Blessed",
+      "rating": 9.8
+    },
+    {
+      "title": "Take Me Away",
+      "rating": 9.2
+    },
+    {
+      "title": "Transform",
+      "rating": 9.4
+    },
+    {
+      "title": "Freudian",
+      "rating": 9.8
+    }
+  ]
+}

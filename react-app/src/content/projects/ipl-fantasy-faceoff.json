@@ -1,0 +1,20 @@
+{
+  "id": "ipl-fantasy-faceoff",
+  "title": "IPL Fantasy Faceoff",
+  "description": "A platform for sharing fantasy IPL league progress and engaging with other cricket fans.",
+  "number": 1,
+  "image": "/assets/iplfantasyfaceoff.png",
+  "technologies": [
+    "Supabase",
+    "JavaScript"
+  ],
+  "tags": [
+    "Cricket",
+    "Blog"
+  ],
+  "links": {
+    "github": "https://github.com/sashamgari25/blog_fantasy_league",
+    "live": "https://iplfantasyfaceoff.vercel.app"
+  },
+  "featured": true
+}

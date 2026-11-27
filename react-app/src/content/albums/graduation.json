@@ -1,0 +1,62 @@
+{
+  "id": "graduation",
+  "title": "Graduation",
+  "artist": "Kanye West",
+  "holisticRating": 9.45,
+  "cover": "/assets/graduation.jpg",
+  "review": "I think this is one of the most timeless hiphop albums of all time and is still fresh as of 2026",
+  "tracks": [
+    {
+      "title": "Good Morning",
+      "rating": 9.6
+    },
+    {
+      "title": "Champion",
+      "rating": 9.2
+    },
+    {
+      "title": "Stronger",
+      "rating": 9.8
+    },
+    {
+      "title": "I Wonder",
+      "rating": 10
+    },
+    {
+      "title": "Good Life",
+      "rating": 9.7
+    },
+    {
+      "title": "Can't Tell Me Nothing",
+      "rating": 9.8
+    },
+    {
+      "title": "Barry Bonds",
+      "rating": 7.5
+    },
+    {
+      "title": "Drunk and Hot Girls",
+      "rating": 6.8
+    },
+    {
+      "title": "Flashing Lights",
+      "rating": 10
+    },
+    {
+      "title": "Everything I Am",
+      "rating": 9.6
+    },
+    {
+      "title": "The Glory",
+      "rating": 9.3
+    },
+    {
+      "title": "Homecoming",
+      "rating": 9.8
+    },
+    {
+      "title": "Big Brother",
+      "rating": 9
+    }
+  ]
+}

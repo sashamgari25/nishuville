@@ -1,0 +1,53 @@
+{
+  "id": "alone-at-prom",
+  "title": "Alone at Prom",
+  "artist": "Tory Lanez",
+  "holisticRating": 7.8,
+  "cover": "/assets/alone-at-prom.jpg",
+  "tracks": [
+    {
+      "title": "Enchanted Waterfall",
+      "rating": 8.4
+    },
+    {
+      "title": "Pink Dolphin Sunset",
+      "rating": 8
+    },
+    {
+      "title": "Midnight's Interlude",
+      "rating": 7.5
+    },
+    {
+      "title": "The Color Violet",
+      "rating": 9.7
+    },
+    {
+      "title": "Lavender Sunflower",
+      "rating": 8.5
+    },
+    {
+      "title": "Ballad of a Badman",
+      "rating": 8.7
+    },
+    {
+      "title": "Lady of Namek",
+      "rating": 8.8
+    },
+    {
+      "title": "Pluto's Last Comet",
+      "rating": 8.2
+    },
+    {
+      "title": "'87 Stingray",
+      "rating": 7.7
+    },
+    {
+      "title": "Hurt From Mercury",
+      "rating": 7.4
+    },
+    {
+      "title": "Last Kiss of Nebulon",
+      "rating": 8.3
+    }
+  ]
+}
