@@ -33,6 +33,7 @@ export const albums = [
         artist: "Kanye West",
         holisticRating: 9.45,
         cover: "/assets/graduation.jpg",
+        review: "I think this is one of the most timeless hiphop albums of all time and is still fresh as of 2026",
         tracks: [
             { title: "Good Morning", rating: 9.6 },
             { title: "Champion", rating: 9.2 },

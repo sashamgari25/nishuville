@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';;
 
 import CompactProjectCard from '../components/CompactProjectCard.jsx';
 import { projects } from '../data/projects.js';
@@ -9,6 +9,37 @@ import './ProjectsPage.css';
 export default function ProjectsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
+
+  const tagPanelRef = useRef(null);
+
+  useEffect(() => {
+    function handlePointerDown(event) {
+      const panel = tagPanelRef.current;
+
+      if (panel && !panel.contains(event.target)) {
+        panel.open = false;
+      }
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        const panel = tagPanelRef.current;
+
+        if (panel?.open) {
+          panel.open = false;
+          panel.querySelector('summary')?.focus();
+        }
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   // Collect unique project tags and sort them alphabetically.
   const allTags = [
@@ -79,7 +110,7 @@ export default function ProjectsPage() {
           />
 
           {/* Expandable tag filter panel */}
-          <details className="project-tag-panel">
+          <details className="project-tag-panel" ref={tagPanelRef}>
             <summary>
               <span>Filter by tags</span>
 

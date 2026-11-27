@@ -1,0 +1,391 @@
+
+/* =========================================
+   LISTENING ROOM
+   ========================================= */
+
+.listening-collection {
+  margin-top: 24px;
+}
+
+.listening-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  margin-bottom: 22px;
+}
+
+.listening-count {
+  margin: 0;
+  color: #aaa;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.listening-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   FILTER DROPDOWN
+   ========================================= */
+
+.listening-filter-panel {
+  position: relative;
+}
+
+.listening-filter-panel > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 14px;
+
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid #454545;
+  border-radius: 7px;
+
+  font-size: 0.85rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.listening-filter-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.listening-filter-panel > summary::after {
+  content: "+";
+  color: #aaa;
+}
+
+.listening-filter-panel[open] > summary::after {
+  content: "−";
+}
+
+.listening-filter-panel > summary:hover {
+  border-color: #777;
+}
+
+.listening-filter-panel > summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.listening-filter-content {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 260px;
+  max-width: calc(100vw - 48px);
+  padding: 16px;
+
+  background: #242424;
+  border: 1px solid #454545;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.listening-filter-content label {
+  color: #aaa;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.listening-filter-content select {
+  width: 100%;
+  padding: 10px 12px;
+
+  color: var(--color-text);
+  background: #151515;
+  border: 1px solid #505050;
+  border-radius: 6px;
+
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.listening-filter-content select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.listening-filter-note {
+  margin: 0;
+  color: #999;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.listening-clear-filters {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 0;
+
+  color: #aaa;
+  background: none;
+  border: none;
+
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.listening-clear-filters:hover {
+  color: var(--color-text);
+}
+
+/* =========================================
+   SORT
+   ========================================= */
+
+.listening-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.listening-sort label {
+  color: #aaa;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.listening-sort select {
+  min-width: 155px;
+  padding: 9px 12px;
+
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid #454545;
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.listening-sort select:focus-visible,
+.listening-filter-content select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   EMPTY RESULTS
+   ========================================= */
+
+.listening-empty {
+  padding: 48px 20px;
+  text-align: center;
+  border: 1px dashed #555;
+  border-radius: 8px;
+}
+
+.listening-empty button {
+  margin-top: 12px;
+  padding: 10px 16px;
+
+  color: var(--color-background);
+  background: var(--color-primary);
+  border: none;
+  border-radius: 6px;
+
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================================
+   PAGINATION
+   ========================================= */
+
+.listening-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 36px;
+}
+
+.listening-pagination button {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 6px 10px;
+
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid #454545;
+  border-radius: 6px;
+
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.listening-pagination button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.listening-pagination button.active {
+  color: var(--color-background);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  font-weight: 700;
+}
+
+.listening-pagination button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.listening-pagination button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+  .listening-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .listening-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .listening-filter-content {
+    left: 0;
+    right: auto;
+  }
+
+  .listening-sort select {
+    min-width: 125px;
+    max-width: 160px;
+  }
+
+  .listening-pagination {
+    margin-top: 28px;
+  }
+}
+
+
+/* =========================================
+   MINIMUM RATING SLIDER
+   ========================================= */
+
+.listening-rating-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.listening-rating-heading output {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.listening-rating-slider {
+  display: block;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.listening-rating-slider:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.listening-slider-labels {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: -3px;
+  margin-bottom: 10px;
+
+  color: #888;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+/* Subtle indicator when filters are active */
+
+.listening-active-indicator {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* Listening Room heading with vinyl on the right */
+
+.listening-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.listening-hero .interior-heading {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .listening-hero {
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+}
+
+/* Divider spans the content container, just like the footer */
+
+.listening-hero {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.listening-hero .interior-heading {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.listening-hero .interior-heading::after {
+  content: none;
+}

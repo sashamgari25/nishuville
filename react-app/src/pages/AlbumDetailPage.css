@@ -1,0 +1,216 @@
+
+/* =========================================
+   ALBUM DETAILS
+   ========================================= */
+
+.album-back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+
+  color: #aaa;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.album-back-link:hover {
+  color: var(--color-primary);
+}
+
+/* =========================================
+   ALBUM HEADER
+   ========================================= */
+
+.album-detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 56px);
+  align-items: center;
+}
+
+.album-detail-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.album-detail-intro {
+  min-width: 0;
+}
+
+.album-detail-intro h1 {
+  margin: 12px 0 8px;
+
+  color: var(--color-accent);
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.album-detail-artist {
+  margin: 0 0 24px;
+  color: #bbb;
+  font-size: 1.15rem;
+}
+
+.album-overall-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.album-overall-rating > span {
+  color: #999;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.album-overall-rating strong {
+  color: var(--color-primary);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.album-detail-review {
+  max-width: 650px;
+  margin-top: 22px;
+
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   DETAIL SECTIONS
+   ========================================= */
+
+.album-detail-section {
+  margin-top: 48px;
+}
+
+.album-detail-section h2 {
+  margin: 0 0 18px;
+
+  color: var(--color-text);
+  font-size: 1.45rem;
+  text-shadow: none;
+}
+
+.album-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.album-section-heading > span {
+  color: #999;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* =========================================
+   TRACKLIST
+   ========================================= */
+
+.album-tracklist {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+  border-top: 1px solid #404040;
+}
+
+.album-track {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+
+  min-height: 52px;
+  padding: 10px 6px;
+
+  border-bottom: 1px solid #303030;
+}
+
+.track-number {
+  color: #888;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.track-title {
+  color: var(--color-text);
+  font-size: 0.93rem;
+}
+
+.track-rating {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* =========================================
+   RATING BREAKDOWN
+   ========================================= */
+
+.album-rating-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.album-rating-breakdown > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 18px;
+
+  background: var(--color-surface);
+  border: 1px solid #393939;
+  border-radius: 8px;
+}
+
+.album-rating-breakdown span {
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.album-rating-breakdown strong {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+
+.album-rating-breakdown small {
+  color: #888;
+  font-size: 0.72rem;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 650px) {
+  .album-detail-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .album-detail-art {
+    width: min(100%, 260px);
+  }
+
+  .album-detail-section {
+    margin-top: 36px;
+  }
+
+  .album-rating-breakdown {
+    grid-template-columns: 1fr;
+  }
+}

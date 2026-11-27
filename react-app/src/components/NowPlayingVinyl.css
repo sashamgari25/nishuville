@@ -1,0 +1,214 @@
+
+/* =========================================
+   COMPACT NOW PLAYING
+   ========================================= */
+
+.now-playing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+
+  flex: 0 0 190px;
+  width: 190px;
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+/* =========================================
+   VINYL
+   ========================================= */
+
+.now-playing-vinyl-wrap {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+}
+
+.now-playing-vinyl {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      #181818 0px,
+      #181818 3px,
+      #242424 4px,
+      #121212 6px
+    );
+
+  border: 3px solid #090909;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
+
+  animation: nishuville-vinyl-spin 4s linear infinite;
+  animation-play-state: paused;
+}
+
+.now-playing-vinyl.is-playing {
+  animation-play-state: running;
+}
+
+.now-playing-vinyl-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 39%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+
+  color: var(--color-text);
+  background: var(--color-accent);
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.now-playing-vinyl-label img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.now-playing-vinyl-hole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 7px;
+  height: 7px;
+
+  transform: translate(-50%, -50%);
+  background: #111;
+  border: 1px solid #888;
+  border-radius: 50%;
+}
+
+/* =========================================
+   TRACK INFORMATION
+   ========================================= */
+
+.now-playing-details {
+  width: 100%;
+  min-width: 0;
+  text-align: right;
+}
+
+.now-playing-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+
+  margin: 0 0 5px;
+
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+}
+
+.now-playing-indicator {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #777;
+}
+
+.now-playing-indicator.is-active {
+  background: var(--color-primary);
+}
+
+.now-playing-details h2 {
+  margin: 0 0 3px;
+
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.now-playing-track-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.now-playing-track-link:hover {
+  color: var(--color-primary);
+}
+
+.now-playing-track-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.now-playing-artist {
+  margin: 0;
+  color: #aaa;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* =========================================
+   ANIMATION
+   ========================================= */
+
+@keyframes nishuville-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+  .now-playing {
+    flex-basis: 110px;
+    width: 110px;
+  }
+
+  .now-playing-vinyl-wrap {
+    width: 80px;
+    height: 80px;
+  }
+
+  .now-playing-details h2 {
+    font-size: 0.78rem;
+  }
+
+  .now-playing-artist {
+    font-size: 0.72rem;
+  }
+
+  .now-playing-eyebrow {
+    font-size: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-playing-vinyl {
+    animation: none;
+  }
+}
