@@ -120,3 +120,14 @@ header .page-container {
         display: block;
     }
 }
+
+
+/* Highlight the active navigation link */
+.desktop-nav a[aria-current="page"] {
+  color: var(--color-primary);
+}
+
+.mobile-menu nav a[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: 700;
+}
