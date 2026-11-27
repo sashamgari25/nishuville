@@ -1,0 +1,252 @@
+
+/* =========================================
+   ABOUT PAGE
+   ========================================= */
+
+.about-page {
+  --about-green: #1db954;
+  --about-purple: #a443d1;
+  --about-text: #f5f3ed;
+  --about-muted: #aaa;
+  --about-border: #343434;
+}
+
+/* Header */
+
+.about-heading {
+  margin-bottom: 0;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--about-green);
+}
+
+/* Sections */
+
+.about-section-label {
+  margin: 0 0 16px;
+  color: var(--about-green);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-intro,
+.about-interests,
+.about-links {
+  padding: 54px 0;
+}
+
+.about-intro,
+.about-interests {
+  border-bottom: 1px solid var(--about-border);
+}
+
+/* Introduction */
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr);
+  gap: clamp(40px, 7vw, 110px);
+  align-items: start;
+}
+
+.about-main-copy {
+  max-width: 640px;
+}
+
+.about-main-copy h2,
+.about-section-heading h2,
+.about-links h2 {
+  margin: 0 0 22px;
+  color: var(--about-text);
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+.about-main-copy > p:not(.about-section-label) {
+  margin: 0 0 20px;
+  color: #c8c8c8;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.about-main-copy > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Quick facts */
+
+.about-sidebar {
+  padding-top: 4px;
+}
+
+.about-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--about-border);
+}
+
+.about-fact:first-of-type {
+  padding-top: 0;
+}
+
+.about-fact > span {
+  color: #888;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.about-fact strong {
+  color: var(--about-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.about-fact small {
+  display: block;
+  margin-top: 3px;
+  color: var(--about-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* Interests */
+
+.about-section-heading {
+  margin-bottom: 34px;
+}
+
+.about-section-heading h2 {
+  margin-bottom: 0;
+}
+
+.about-interests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+}
+
+.about-interest-number {
+  display: block;
+  margin-bottom: 13px;
+  color: var(--about-green);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+}
+
+.about-interest h3 {
+  margin: 0 0 10px;
+  color: var(--about-text);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.about-interest p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--about-muted);
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+/* Explore more */
+
+.about-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: start;
+  padding-bottom: 34px;
+}
+
+.about-links h2 {
+  margin-bottom: 14px;
+}
+
+.about-links > div:first-child > p:last-child {
+  max-width: 400px;
+  margin: 0;
+  color: var(--about-muted);
+  line-height: 1.75;
+}
+
+.about-link-list {
+  border-top: 1px solid var(--about-border);
+}
+
+.about-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+
+  border-bottom: 1px solid var(--about-border);
+  color: var(--about-text);
+  font-size: 0.95rem;
+  text-decoration: none;
+
+  transition:
+    color 180ms ease,
+    padding-left 180ms ease;
+}
+
+.about-link:hover {
+  color: var(--about-green);
+  padding-left: 6px;
+}
+
+.about-link:focus-visible {
+  outline: 2px solid var(--about-green);
+  outline-offset: 4px;
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .about-sidebar {
+    max-width: 440px;
+  }
+
+  .about-links {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+
+@media (max-width: 520px) {
+  .about-intro,
+  .about-interests,
+  .about-links {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+
+  .about-interests-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-main-copy > p:not(.about-section-label) {
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-link {
+    transition: none;
+  }
+}
