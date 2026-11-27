@@ -8,7 +8,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test src/utils/*.test.js"
+    "test": "node --test src/utils/*.test.js",
+    "validate:content": "node scripts/validate-content.mjs",
+    "prebuild": "npm run validate:content"
   },
   "dependencies": {
     "react": "^19.3.1",

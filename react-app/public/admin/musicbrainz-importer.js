@@ -1,4 +1,6 @@
 
+/* global CMS */
+
 (() => {
   const React = CMS.React;
   const h = React.createElement;
