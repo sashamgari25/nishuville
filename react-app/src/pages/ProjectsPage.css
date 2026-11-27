@@ -1,0 +1,344 @@
+
+/* =========================================
+   PROJECTS PAGE
+   ========================================= */
+
+.projects-directory {
+  margin-top: 24px;
+}
+
+/* =========================================
+   SEARCH & FILTER CONTROLS
+   ========================================= */
+
+.project-filters {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+/* Search label only */
+.project-filters > label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+}
+
+/* Search input only */
+.project-filters > input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+
+  background: var(--color-surface);
+  border: 1px solid #454545;
+  border-radius: 8px;
+
+  font: inherit;
+  color: var(--color-text);
+}
+
+.project-filters > input::placeholder {
+  color: #888;
+}
+
+.project-filters > input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   COMPACT EXPANDABLE TAG FILTER
+   ========================================= */
+
+.project-tag-panel {
+  position: relative;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+
+  background: transparent;
+  border: none;
+}
+
+/* Filter button */
+.project-tag-panel > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 13px;
+
+  background: #242424;
+  border: 1px solid #454545;
+  border-radius: 7px;
+
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: normal;
+
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.project-tag-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-tag-panel > summary:hover {
+  border-color: #777;
+}
+
+.project-tag-panel > summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Expand/collapse symbol */
+.project-tag-panel > summary::after {
+  content: "+";
+  margin-left: 8px;
+  color: #aaa;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.project-tag-panel[open] > summary::after {
+  content: "−";
+}
+
+/* Subtle selected count */
+.selected-tag-count {
+  color: #aaa;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* =========================================
+   DROPDOWN CONTAINER
+   ========================================= */
+
+.project-tag-filter {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: 0;
+
+  width: 280px;
+  max-width: calc(100vw - 48px);
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px;
+
+  background: #242424;
+  border: 1px solid #454545;
+  border-radius: 8px;
+
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================
+   TAG CHECKBOXES
+   ========================================= */
+
+.project-tag-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Each tag occupies one compact row */
+.project-tag-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 4px;
+
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+
+  cursor: pointer;
+}
+
+.project-tag-option:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Important: prevent search input styles
+   from affecting the checkboxes */
+.project-tag-option > input[type="checkbox"] {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+  appearance: auto;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.project-tag-option > input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Tag text should be normal white text */
+.project-tag-option > span {
+  flex: 1;
+  min-width: 0;
+
+  color: var(--color-text);
+  font: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CLEAR FILTERS
+   ========================================= */
+
+.clear-tag-filter {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 4px 2px;
+
+  background: transparent;
+  border: none;
+  border-top: 1px solid #454545;
+
+  color: #aaa;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.clear-tag-filter:hover {
+  color: var(--color-text);
+}
+
+.clear-tag-filter:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   PROJECT RESULTS
+   ========================================= */
+
+.project-count {
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+/* Empty search/filter state */
+.project-empty {
+  padding: 48px 20px;
+  text-align: center;
+
+  border: 1px dashed #555;
+  border-radius: 10px;
+}
+
+.project-empty button {
+  padding: 10px 16px;
+
+  color: var(--color-background);
+  background: var(--color-primary);
+
+  border: none;
+  border-radius: 6px;
+
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.project-empty button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+  .project-filters {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .project-filters > input {
+    padding: 12px 14px;
+  }
+
+  .project-tag-filter {
+    width: 260px;
+    max-height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-tag-panel > summary {
+    transition: none;
+  }
+}

@@ -6,6 +6,7 @@ export const projects = [
         number: 1,
         image: "/assets/iplfantasyfaceoff.png",
         technologies: ["Supabase", "JavaScript"],
+        tags: ["Cricket", "Blog"],
         links: {
             github: "https://github.com/sashamgari25/blog_fantasy_league",
             live: "https://iplfantasyfaceoff.vercel.app"
@@ -19,6 +20,7 @@ export const projects = [
         number: 2,
         image: "/assets/qualitysolarsydney.png",
         technologies: ["PayloadCMS", "CSS"],
+        tags: ["Full Stack"],
         links: {
             github: "",
             live: "https://www.qualitysolarsydney.com.au"

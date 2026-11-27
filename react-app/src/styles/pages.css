@@ -2,8 +2,16 @@
 /* Shared page layouts */
 
 .interior-page {
-  padding-block: 44px 88px;
-  min-height: 55vh;
+  padding-top: 44px;
+  padding-bottom: 32px;
+  min-height: 0;
+}
+
+@media (max-width: 600px) {
+  .interior-page {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
 }
 
 .interior-heading {
@@ -83,4 +91,23 @@
   .interior-heading {
     margin-bottom: 32px;
   }
+}
+
+.heading-dot {
+  display: inline-block;
+  width: 0.18em;
+  height: 0.18em;
+  margin-left: 0.1em;
+  background-color: var(--color-primary);
+  vertical-align: baseline;
+  flex-shrink: 0;
+}
+
+/* Interior page heading colours */
+.interior-heading h1 {
+  color: var(--color-accent);
+}
+
+.interior-heading .heading-dot {
+  background-color: var(--color-primary);
 }
