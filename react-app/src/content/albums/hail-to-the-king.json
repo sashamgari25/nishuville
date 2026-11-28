@@ -8,59 +8,59 @@
   "review": "",
   "tracks": [
     {
-      "title": "Shepherd of Fire",
       "featuredArtists": [],
-      "rating": null
+      "rating": 8,
+      "title": "Shepherd of Fire"
     },
     {
-      "title": "Hail to the King",
       "featuredArtists": [],
-      "rating": null
+      "rating": 10,
+      "title": "Hail to the King"
     },
     {
-      "title": "Doing Time",
       "featuredArtists": [],
-      "rating": null
+      "rating": 7,
+      "title": "Doing Time"
     },
     {
-      "title": "This Means War",
       "featuredArtists": [],
-      "rating": null
+      "rating": 8,
+      "title": "This Means War"
     },
     {
-      "title": "Requiem",
       "featuredArtists": [],
-      "rating": null
+      "rating": null,
+      "title": "Requiem"
     },
     {
-      "title": "Crimson Day",
       "featuredArtists": [],
-      "rating": null
+      "rating": null,
+      "title": "Crimson Day"
     },
     {
-      "title": "Heretic",
       "featuredArtists": [],
-      "rating": null
+      "rating": null,
+      "title": "Heretic"
     },
     {
-      "title": "Coming Home",
       "featuredArtists": [],
-      "rating": null
+      "rating": null,
+      "title": "Coming Home"
     },
     {
-      "title": "Planets",
       "featuredArtists": [],
-      "rating": null
+      "rating": null,
+      "title": "Planets"
     },
     {
-      "title": "Acid Rain",
       "featuredArtists": [],
-      "rating": null
+      "rating": null,
+      "title": "Acid Rain"
     },
     {
-      "title": "St. James",
       "featuredArtists": [],
-      "rating": null
+      "rating": null,
+      "title": "St. James"
     }
   ]
 }
