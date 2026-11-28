@@ -10,7 +10,7 @@ export default function Footer() {
           <p>Have a project idea, music recommendation or just want to say hello?</p>
           {/* Original site uses a placeholder address; replace before launch. */}
           <section id="contact">
-          <a className="footer-contact sound-nav" href="mailto:YOUR_EMAIL">
+          <a className="footer-contact sound-nav" href="mailto:sainischalreddyashamgari@gmail.com">
             Get in touch ↗
           </a>
           </section>
