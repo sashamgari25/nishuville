@@ -8,7 +8,15 @@ function ProjectCard( {project} ) {
         <article className="project-card">
             <p className="project-number">Project / {project.number.toString().padStart(3, "0")}</p>
             <div className="project-preview">
-                <img src={project.image} alt={`Screenshot of the ${project.title} website`}/>   
+                
+                <img
+                src={project.image}
+                alt={`Screenshot of ${project.title}`}
+                loading={project.number === 1 ? 'eager' : 'lazy'}
+                fetchPriority={project.number === 1 ? 'high' : 'auto'}
+                decoding="async"
+                />
+
             </div>
             <div className="project-info">
                 <h3>{project.title}</h3>

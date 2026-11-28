@@ -3,7 +3,7 @@
   "title": "IPL Fantasy Faceoff",
   "description": "A platform for sharing fantasy IPL league progress and engaging with other cricket fans.",
   "number": 1,
-  "image": "/assets/iplfantasyfaceoff.png",
+  "image": "/assets/iplfantasyfaceoff.webp",
   "technologies": [
     "Supabase",
     "JavaScript"

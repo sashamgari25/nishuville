@@ -3,7 +3,7 @@
   "title": "Quality Solar Sydney",
   "description": "This was a group project where we built a real sydney based business a website so they can sell solar panels",
   "number": 2,
-  "image": "/assets/qualitysolarsydney.png",
+  "image": "/assets/qualitysolarsydney.webp",
   "technologies": [
     "PayloadCMS",
     "CSS"
