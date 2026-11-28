@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 
 import ListeningRoomPage from './ListeningRoomPage.jsx';
 
@@ -191,4 +191,100 @@ describe('Listening Room', () => {
       '18 albums'
     );
   });
+
+
+    it('resets pagination when filtering from page two', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    // Move to page two.
+    await user.click(
+        screen.getByRole('button', { name: 'Next page' })
+    );
+
+    expect(getAlbumCards()).toHaveLength(2);
+
+    // Apply a filter while on page two.
+    await user.selectOptions(
+        screen.getByLabelText('Genre'),
+        'Jazz'
+    );
+
+    // Nine albums match, so all should fit on page one.
+    expect(
+        screen.getByText(/^\d+ albums?$/)
+    ).toHaveTextContent('9 albums');
+
+    expect(getAlbumCards()).toHaveLength(9);
+
+    // Pagination should disappear because only one page remains.
+    expect(
+        screen.queryByRole('navigation', {
+        name: 'Album pages'
+        })
+    ).not.toBeInTheDocument();
+    });
+
+    it('displays an empty state for conflicting filters', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    // Album 09 is the only album rated 10,
+    // and it belongs to Rock, not Jazz.
+    await user.selectOptions(
+        screen.getByLabelText('Genre'),
+        'Jazz'
+    );
+
+    fireEvent.change(
+        screen.getByLabelText('Minimum rating'),
+        { target: { value: '10' } }
+    );
+
+    expect(
+        screen.getByText(/^\d+ albums?$/)
+    ).toHaveTextContent('0 albums');
+
+    expect(
+        screen.getByText('No albums match your filters.')
+    ).toBeInTheDocument();
+
+    expect(
+        screen.queryAllByRole('link', { name: /^View Album/ })
+    ).toHaveLength(0);
+    });
+
+    it('navigates to the correct album detail route', async () => {
+    const user = userEvent.setup();
+
+    render(
+        <MemoryRouter initialEntries={['/listening-room']}>
+        <Routes>
+            <Route
+            path="/listening-room"
+            element={<ListeningRoomPage />}
+            />
+            <Route
+            path="/listening-room/:albumId"
+            element={<p>Album detail route reached</p>}
+            />
+        </Routes>
+        </MemoryRouter>
+    );
+
+    // Album 09 has the highest rating in our test dataset.
+    const firstCard = getAlbumCards()[0];
+
+    expect(firstCard).toHaveAttribute(
+        'href',
+        '/listening-room/album-9'
+    );
+
+    await user.click(firstCard);
+
+    expect(
+        screen.getByText('Album detail route reached')
+    ).toBeInTheDocument();
+    });
+
 });
