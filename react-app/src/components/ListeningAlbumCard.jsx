@@ -5,7 +5,7 @@ import { getAlbumRating } from '../utils/ratings.js';
 
 import './ListeningAlbumCard.css';
 
-export default function ListeningAlbumCard({ album }) {
+export default function ListeningAlbumCard({ album, priority = false }) {
   const rating = getAlbumRating(album);
 
   return (
@@ -18,7 +18,9 @@ export default function ListeningAlbumCard({ album }) {
         <img
           src={album.cover}
           alt=""
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
         />
 
         <div

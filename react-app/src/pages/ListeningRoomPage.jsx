@@ -341,11 +341,12 @@ export default function ListeningRoomPage() {
 
         {visibleAlbums.length > 0 ? (
           <div className="listening-album-grid">
-            {visibleAlbums.map((album) => (
-              <ListeningAlbumCard
-                key={album.id}
-                album={album}
-              />
+            {visibleAlbums.map((album, index) => (
+                <ListeningAlbumCard
+                    key={album.id}
+                    album={album}
+                    priority={index === 0}
+                />
             ))}
           </div>
         ) : (

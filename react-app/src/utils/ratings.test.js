@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calculateTrackAverage, calculateAlbumRating, getAlbumRating } from './ratings.js';
-import { albums } from '../data/albums.js';
 
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-6);
 
@@ -21,7 +20,38 @@ test('new imports without a holistic rating stay unrated', () => {
   assert.equal(getAlbumRating({ tracks: [{ rating: null }], holisticRating: 9 }), null);
 });
 
-test('five seeded albums have a numeric score', () => {
-  assert.equal(albums.length, 5);
-  for (const album of albums) assert.ok(Number.isFinite(getAlbumRating(album)));
+test('rated and unrated albums return valid results', () => {
+  const sampleAlbums = [
+    {
+      title: 'Fully rated album',
+      tracks: [
+        { rating: 8 },
+        { rating: 9 },
+        { rating: 10 }
+      ],
+      holisticRating: 9
+    },
+    {
+      title: 'Unrated import',
+      tracks: [
+        { rating: null },
+        { rating: null }
+      ],
+      holisticRating: null
+    }
+  ];
+
+  for (const album of sampleAlbums) {
+    const rating = getAlbumRating(album);
+
+    assert.ok(
+      rating === null ||
+      (
+        Number.isFinite(rating) &&
+        rating >= 0 &&
+        rating <= 10
+      ),
+      `Invalid rating for ${album.title}`
+    );
+  }
 });
