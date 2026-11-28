@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import ListeningAlbumCard from '../components/ListeningAlbumCard.jsx';
 import useAlbumGridColumns from '../hooks/useAlbumGridColumns.js';
 
-import { albums } from '../data/albums.js';
+import { useContent } from '../context/ContentContext.js';
 import { getAlbumRating } from '../utils/ratings.js';
 
 import './ListeningRoomPage.css';
@@ -14,6 +14,7 @@ import NowPlayingVinyl from '../components/NowPlayingVinyl.jsx';
 const ROWS_PER_PAGE = 8;
 
 export default function ListeningRoomPage() {
+  const { albums } = useContent();
   const [minimumRating, setMinimumRating] = useState(0);
   const [selectedGenre, setSelectedGenre] = useState('all');
   const [sortBy, setSortBy] = useState('highest');

@@ -9,13 +9,17 @@
     font-weight: 600;
 }
 
+
 .album-visual {
+    display: block;
     width: 100%;
     position: relative;
     aspect-ratio: 1 / 1;
     overflow: hidden;
+    text-decoration: none;
     container-type: inline-size;
 }
+
 
 .album-cover {
     display: block;

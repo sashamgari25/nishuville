@@ -31,6 +31,21 @@ vi.mock('../data/albums.js', () => ({
   })
 }));
 
+
+vi.mock('../context/ContentContext.js', async () => {
+  const { albums } = await import('../data/albums.js');
+  const { projects } = await import('../data/projects.js');
+
+  return {
+    useContent: () => ({
+      albums,
+      projects,
+      loading: false,
+      error: null
+    })
+  };
+});
+
 function renderPage() {
   return render(
     <MemoryRouter>

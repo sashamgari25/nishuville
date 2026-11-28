@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState } from 'react';;
 
 import CompactProjectCard from '../components/CompactProjectCard.jsx';
-import { projects } from '../data/projects.js';
+import { useContent } from '../context/ContentContext.js';
 
 import './ProjectsPage.css';
 
 export default function ProjectsPage() {
+  const { projects } = useContent();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
 

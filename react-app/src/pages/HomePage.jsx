@@ -3,11 +3,13 @@ import Hero from '../components/Hero.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import AlbumCard from '../components/AlbumCard.jsx';
 
-import { projects } from '../data/projects.js';
-import { albums } from '../data/albums.js';
+import { useContent } from '../context/ContentContext.js';
 import { getAlbumRating } from '../utils/ratings.js';
 
 export default function HomePage() {
+
+  const { albums, projects } = useContent();
+
   const featuredProjects = projects.filter(
     (project) => project.featured
   );
@@ -15,7 +17,7 @@ export default function HomePage() {
   const topAlbums = [...albums]
     .filter((album) => getAlbumRating(album) !== null)
     .sort((a, b) => getAlbumRating(b) - getAlbumRating(a))
-    .slice(0, 5);
+    .slice(0, 6);
 
   return (
     <main className="page-container">

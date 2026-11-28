@@ -1,7 +1,7 @@
 
 import { Link, useParams } from 'react-router-dom';
 
-import { albums } from '../data/albums.js';
+import { useContent } from '../context/ContentContext.js';
 import {
   calculateTrackAverage,
   getAlbumRating
@@ -18,10 +18,26 @@ function formatRating(value) {
 
 export default function AlbumDetailPage() {
   const { albumId } = useParams();
+  const { albums, loading } = useContent();
 
   const album = albums.find(
     (item) => item.id === albumId
   );
+
+  if (!album && loading) {
+    return (
+      <main className="page-container interior-page">
+        <p className="sub-eyebrow">
+          THE COLLECTION / ALBUM
+        </p>
+
+        <h1>Loading album...</h1>
+        <p role="status">
+          Fetching the latest album details.
+        </p>
+      </main>
+    );
+  }
 
   if (!album) {
     return (
