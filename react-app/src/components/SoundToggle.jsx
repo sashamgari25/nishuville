@@ -6,7 +6,7 @@ export default function SoundToggle({ soundEnabled, onToggle }) {
       id="sound-toggle"
       className="sound-toggle"
       type="button"
-      aria-label={soundEnabled ? 'Disable interface sounds' : 'Enable interface sounds'}
+      aria-label="Interface sounds"
       aria-pressed={soundEnabled}
       title={soundEnabled ? 'Disable sounds' : 'Enable sounds'}
       onClick={onToggle}

@@ -222,15 +222,17 @@ function validateProject(project, filename) {
   checkText(project.description, `${base}.description`);
   checkResource(project.image, `${base}.image`);
 
+  
   if (
-    project.number !== undefined &&
-    (
-      !Number.isInteger(project.number) ||
-      project.number < 1
-    )
+    !Number.isInteger(project.number) ||
+    project.number < 1
   ) {
-    error(`${base}.number`, 'Must be a positive integer.');
+    error(
+      `${base}.number`,
+      'A positive integer display number is required.'
+    );
   }
+
 
   if (
     project.featured !== undefined &&

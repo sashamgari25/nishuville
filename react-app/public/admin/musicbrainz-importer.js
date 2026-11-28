@@ -31,11 +31,12 @@
       }
 
       lastRequestAt = Date.now();
-
+  
       const response = await fetch(url, {
         headers: {
           Accept: 'application/json'
-        }
+        },
+        signal: AbortSignal.timeout(15000)
       });
 
       if (!response.ok) {
@@ -341,12 +342,6 @@
     'mb-artist',
     createAlbumField('artist')
   );
-
-  CMS.registerFieldType(
-    'mb-cover',
-    createAlbumField('cover')
-  );
-
 
   // -----------------------------------------
   // EDITABLE GENRE SUGGESTIONS

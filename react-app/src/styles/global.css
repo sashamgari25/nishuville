@@ -82,3 +82,8 @@ a:focus-visible {
         scroll-behavior: auto !important;
     }
 }
+
+/* Prevent visual outlines on programmatically focused page headings */
+main h1[tabindex="-1"]:focus {
+    outline: none;
+}

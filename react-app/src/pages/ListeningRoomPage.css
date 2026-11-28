@@ -389,3 +389,20 @@
 .listening-hero .interior-heading::after {
   content: none;
 }
+
+/* Small phones: give the heading room to breathe */
+@media (max-width: 359px) {
+  .listening-hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .listening-hero .interior-heading {
+    width: 100%;
+  }
+
+  .listening-hero .now-playing {
+    align-self: flex-end;
+  }
+}

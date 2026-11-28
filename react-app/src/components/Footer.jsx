@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="footer-main">
           <p className="sub-eyebrow">NISHUVILLE / CONTACT</p>
           <h2 id="footer-heading">Let's Connect.</h2>
-          <p>Have an project idea, music recommendation or just want to say hello?</p>
+          <p>Have a project idea, music recommendation or just want to say hello?</p>
           {/* Original site uses a placeholder address; replace before launch. */}
           <section id="contact">
           <a className="footer-contact sound-nav" href="mailto:YOUR_EMAIL">

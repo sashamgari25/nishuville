@@ -14,6 +14,7 @@
     position: relative;
     aspect-ratio: 1 / 1;
     overflow: hidden;
+    container-type: inline-size;
 }
 
 .album-cover {
@@ -67,4 +68,36 @@
     .album-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+}
+
+
+/* Album overlay layout adapts to the card, not the viewport */
+
+.album-overlay {
+  padding: 8px;
+  gap: 5px;
+  text-align: center;
+}
+
+.album-overlay h3 {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+
+  font-size: clamp(0.75rem, 9cqw, 1.25rem);
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.album-overlay p {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: clamp(0.65rem, 7cqw, 0.85rem);
+  white-space: nowrap;
 }

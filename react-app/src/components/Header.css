@@ -131,3 +131,12 @@ header .page-container {
   color: var(--color-primary);
   font-weight: 700;
 }
+
+
+/* Keep active navigation links readable on hover and focus */
+.desktop-nav a[aria-current="page"]:hover,
+.desktop-nav a[aria-current="page"]:focus-visible,
+.mobile-menu nav a[aria-current="page"]:hover,
+.mobile-menu nav a[aria-current="page"]:focus-visible {
+    color: var(--color-surface);
+}
