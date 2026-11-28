@@ -3,8 +3,7 @@ import { useEffect, useState } from 'react';
 import './NowPlayingVinyl.css';
 
 const DISCORD_USER_ID = '859526158701953044';
-//const LANYARD_SOCKET = 'wss://api.lanyard.rest/socket';
-const LANYARD_SOCKET = 'ws://127.0.0.1:59999';
+const LANYARD_SOCKET = 'wss://api.lanyard.rest/socket';
 const RECONNECT_DELAY = 5000;
 
 export default function NowPlayingVinyl() {
