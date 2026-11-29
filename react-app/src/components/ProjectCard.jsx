@@ -2,15 +2,15 @@
 import './ProjectCard.css';
 import ExternalLinkIcon from './ExternalLinkIcon.jsx';
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, priority = false }) {
   const technologies = project.technologies ?? [];
-  const liveUrl = project.links?.live;
+  const liveUrl = project.links?.live || project.links?.github;
 
   return (
     <article className="project-card">
       <p className="project-number">
         Project / {Number.isInteger(project.number)
-          ? String(project.number).padStart(3, '0')
+          ? String(project.number ?? 0).padStart(3, '0')
           : '—'}
       </p>
 
@@ -19,8 +19,8 @@ export default function ProjectCard({ project }) {
           <img
             src={project.image}
             alt={`Screenshot of ${project.title}`}
-            loading={project.number === 1 ? 'eager' : 'lazy'}
-            fetchPriority={project.number === 1 ? 'high' : 'auto'}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
             decoding="async"
           />
         )}

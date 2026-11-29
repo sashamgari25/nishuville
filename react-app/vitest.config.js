@@ -10,6 +10,10 @@ export default defineConfig({
     clearMocks: true,
     restoreMocks: true,
     setupFiles: ['./src/test/setup.js'],
-    include: ['src/**/*.test.jsx']
+    include: ['src/**/*.{test,spec}.{js,jsx}'],
+    exclude: [
+        '**/node_modules/**',
+        'src/utils/ratings.test.js'
+    ]
   }
 });

@@ -1,7 +1,10 @@
-
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-import { useContent } from '../context/ContentContext.js';
+import {
+  subscribeToAlbum
+} from '../services/publicContentQueries.js';
+
 import {
   calculateTrackAverage,
   getAlbumRating
@@ -16,25 +19,61 @@ function formatRating(value) {
     : '—';
 }
 
+
 export default function AlbumDetailPage() {
   const { albumId } = useParams();
-  const { albums, loading } = useContent();
+  return <AlbumDetailView key={albumId} albumId={albumId} />;
+}
 
-  const album = albums.find(
-    (item) => item.id === albumId
-  );
+function AlbumDetailView({ albumId }) {
 
-  if (!album && loading) {
+  const [album, setAlbum] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+
+    const unsubscribe = subscribeToAlbum(
+      albumId,
+      (result) => {
+        if (!active) return;
+
+        setAlbum(result);
+        setLoading(false);
+        setError('');
+      },
+      (err) => {
+        if (!active) return;
+
+        setError(err.message);
+        setLoading(false);
+      }
+    );
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [albumId]);
+
+  if (loading) {
     return (
       <main className="page-container interior-page">
-        <p className="sub-eyebrow">
-          THE COLLECTION / ALBUM
-        </p>
+        <p role="status">Loading album...</p>
+      </main>
+    );
+  }
 
-        <h1>Loading album...</h1>
-        <p role="status">
-          Fetching the latest album details.
-        </p>
+  if (error) {
+    return (
+      <main className="page-container interior-page">
+        <h1>Album unavailable</h1>
+        <p role="alert">{error}</p>
+
+        <Link to="/listening-room">
+          ← Back to Listening Room
+        </Link>
       </main>
     );
   }

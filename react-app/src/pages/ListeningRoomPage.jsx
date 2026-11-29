@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import ListeningAlbumCard from '../components/ListeningAlbumCard.jsx';
 import useAlbumGridColumns from '../hooks/useAlbumGridColumns.js';
 
-import { useContent } from '../context/ContentContext.js';
-import { getAlbumRating } from '../utils/ratings.js';
+import { useListeningPage } from '../hooks/useListeningPage.js';
+import { useGenres } from '../hooks/useGenres.js';
 
 import './ListeningRoomPage.css';
 
@@ -14,16 +14,53 @@ import NowPlayingVinyl from '../components/NowPlayingVinyl.jsx';
 const ROWS_PER_PAGE = 8;
 
 export default function ListeningRoomPage() {
-  const { albums } = useContent();
   const [minimumRating, setMinimumRating] = useState(0);
+  const [debouncedMinimumRating, setDebouncedMinimumRating] =
+    useState(minimumRating);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedMinimumRating(minimumRating);
+    }, 300);
+
+    return () => clearTimeout(timeout);
+  }, [minimumRating]);
   const [selectedGenre, setSelectedGenre] = useState('all');
   const [sortBy, setSortBy] = useState('highest');
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const filterPanelRef = useRef(null);
-
   const columns = useAlbumGridColumns();
   const albumsPerPage = columns * ROWS_PER_PAGE;
+  const allGenres = useGenres();
+
+  return (
+    <ListeningRoomView
+      key={`${sortBy}|${selectedGenre}|${debouncedMinimumRating}|${albumsPerPage}`}
+      minimumRating={minimumRating}
+      debouncedMinimumRating={debouncedMinimumRating}
+      selectedGenre={selectedGenre}
+      sortBy={sortBy}
+      albumsPerPage={albumsPerPage}
+      setMinimumRating={setMinimumRating}
+      setSelectedGenre={setSelectedGenre}
+      setSortBy={setSortBy}
+      allGenres={allGenres}
+    />
+  );
+}
+
+function ListeningRoomView({
+  minimumRating, debouncedMinimumRating, selectedGenre, sortBy,
+  albumsPerPage, setMinimumRating, setSelectedGenre, setSortBy, allGenres
+}) {
+  const filterPanelRef = useRef(null);
+  const {
+    items: visibleAlbums, page: safePage, total, loading,
+    error, hasNextPage, nextPage, previousPage
+  } = useListeningPage({
+    sortBy, genre: selectedGenre,
+    minimumRating: debouncedMinimumRating,
+    pageSize: albumsPerPage
+  });
+  const totalPages = Math.max(1, Math.ceil(total / albumsPerPage));
 
   // Close the filter panel when clicking outside,
   // or when the Escape key is pressed.
@@ -63,109 +100,15 @@ export default function ListeningRoomPage() {
     };
   }, []);
 
-  // Generate the genre list from saved album data.
-  const allGenres = [
-    ...new Set(
-      albums.flatMap((album) => album.genres ?? [])
-    )
-  ].sort((a, b) => a.localeCompare(b));
-
-  // Filter albums by minimum rating and genre.
-  const filteredAlbums = albums.filter((album) => {
-    const rating = getAlbumRating(album);
-
-    const matchesRating =
-      minimumRating === 0 ||
-      (rating !== null && rating >= minimumRating);
-
-    const matchesGenre =
-      selectedGenre === 'all' ||
-      (album.genres ?? []).includes(selectedGenre);
-
-    return matchesRating && matchesGenre;
-  });
-
-  // Sort albums after filtering.
-  const sortedAlbums = [...filteredAlbums].sort((a, b) => {
-    const ratingA = getAlbumRating(a);
-    const ratingB = getAlbumRating(b);
-
-    if (sortBy === 'artist') {
-      return (
-        a.artist.localeCompare(b.artist) ||
-        a.title.localeCompare(b.title)
-      );
-    }
-
-    if (sortBy === 'title') {
-      return a.title.localeCompare(b.title);
-    }
-
-    // Unrated albums always appear last.
-    if (ratingA === null && ratingB === null) {
-      return a.title.localeCompare(b.title);
-    }
-
-    if (ratingA === null) return 1;
-    if (ratingB === null) return -1;
-
-    if (sortBy === 'lowest') {
-      return (
-        ratingA - ratingB ||
-        a.title.localeCompare(b.title)
-      );
-    }
-
-    return (
-      ratingB - ratingA ||
-      a.title.localeCompare(b.title)
-    );
-  });
-
-  // Responsive pagination: 8 rows per page.
-  const totalPages = Math.max(
-    1,
-    Math.ceil(sortedAlbums.length / albumsPerPage)
-  );
-
-  const safePage = Math.min(currentPage, totalPages);
-  const startIndex = (safePage - 1) * albumsPerPage;
-
-  const visibleAlbums = sortedAlbums.slice(
-    startIndex,
-    startIndex + albumsPerPage
-  );
-
-  // Reset pagination whenever the collection changes.
-  function updateMinimumRating(value) {
-    setMinimumRating(value);
-    setCurrentPage(1);
-  }
-
-  function updateGenre(value) {
-    setSelectedGenre(value);
-    setCurrentPage(1);
-  }
-
-  function updateSort(value) {
-    setSortBy(value);
-    setCurrentPage(1);
-  }
-
+  function updateMinimumRating(value) { setMinimumRating(value); }
+  function updateGenre(value) { setSelectedGenre(value); }
+  function updateSort(value) { setSortBy(value); }
   function clearFilters() {
     setMinimumRating(0);
     setSelectedGenre('all');
-    setCurrentPage(1);
   }
 
-  function changePage(page) {
-    const nextPage = Math.max(
-      1,
-      Math.min(totalPages, page)
-    );
-
-    setCurrentPage(nextPage);
-
+  function scrollToCollection() {
     document
       .getElementById('listening-collection')
       ?.scrollIntoView({
@@ -173,6 +116,17 @@ export default function ListeningRoomPage() {
         block: 'start'
       });
   }
+
+  function goToPreviousPage() {
+    previousPage();
+    scrollToCollection();
+  }
+
+  function goToNextPage() {
+    nextPage();
+    scrollToCollection();
+  }
+
 
   return (
     <main className="page-container interior-page">
@@ -208,10 +162,8 @@ export default function ListeningRoomPage() {
       >
         <div className="listening-toolbar">
           <p className="listening-count" role="status">
-            {sortedAlbums.length}{' '}
-            {sortedAlbums.length === 1
-              ? 'album'
-              : 'albums'}
+            {total}{' '}
+            {total === 1 ? 'album' : 'albums'}
           </p>
 
           <div className="listening-controls">
@@ -340,7 +292,17 @@ export default function ListeningRoomPage() {
           </div>
         </div>
 
-        {visibleAlbums.length > 0 ? (
+        {loading && (
+          <p role="status">Loading albums...</p>
+        )}
+
+        {error && (
+          <p role="alert">
+            Unable to load albums: {error}
+          </p>
+        )}
+
+        {!loading && !error && visibleAlbums.length > 0 ? (
           <div className="listening-album-grid">
             {visibleAlbums.map((album, index) => (
                 <ListeningAlbumCard
@@ -350,7 +312,7 @@ export default function ListeningRoomPage() {
                 />
             ))}
           </div>
-        ) : (
+        ) : !loading && !error ? (
           <div className="listening-empty">
             <p>
               No albums match your filters.
@@ -363,8 +325,7 @@ export default function ListeningRoomPage() {
               Clear filters
             </button>
           </div>
-        )}
-
+        ) : null}
         {totalPages > 1 && (
           <nav
             className="listening-pagination"
@@ -372,42 +333,28 @@ export default function ListeningRoomPage() {
           >
             <button
               type="button"
-              disabled={safePage === 1}
-              onClick={() => changePage(safePage - 1)}
+              disabled={loading || safePage === 1}
+              onClick={goToPreviousPage}
               aria-label="Previous page"
             >
               ←
             </button>
 
-            {Array.from(
-              { length: totalPages },
-              (_, index) => index + 1
-            ).map((page) => (
-              <button
-                key={page}
-                type="button"
-                className={
-                  page === safePage ? 'active' : ''
-                }
-                aria-current={
-                  page === safePage ? 'page' : undefined
-                }
-                onClick={() => changePage(page)}
-              >
-                {page}
-              </button>
-            ))}
+            <span aria-live="polite">
+              Page {safePage} of {totalPages}
+            </span>
 
             <button
               type="button"
-              disabled={safePage === totalPages}
-              onClick={() => changePage(safePage + 1)}
+              disabled={loading || !hasNextPage}
+              onClick={goToNextPage}
               aria-label="Next page"
             >
               →
             </button>
           </nav>
         )}
+
       </section>
     </main>
   );

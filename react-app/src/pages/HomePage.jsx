@@ -3,25 +3,29 @@ import Hero from '../components/Hero.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import AlbumCard from '../components/AlbumCard.jsx';
 
-import { useContent } from '../context/ContentContext.js';
-import { getAlbumRating } from '../utils/ratings.js';
+import { useHomeContent } from '../hooks/useHomeContent.js';
+import { selectFeaturedProjects } from '../utils/projects.js';
 
 export default function HomePage() {
+  const {
+    albums,
+    projects,
+    loading,
+    error
+  } = useHomeContent();
 
-  const { albums, projects } = useContent();
-
-  const featuredProjects = projects.filter(
-    (project) => project.featured
-  );
-
-  const topAlbums = [...albums]
-    .filter((album) => getAlbumRating(album) !== null)
-    .sort((a, b) => getAlbumRating(b) - getAlbumRating(a))
-    .slice(0, 6);
+  const featuredProjects = selectFeaturedProjects(projects);
 
   return (
     <main className="page-container">
       <Hero />
+
+      {error && (
+        <p role="alert">
+          Live content is temporarily unavailable.
+          Please try again later.
+        </p>
+      )}
 
       <section id="featured-projects">
         <div className="section-heading">
@@ -30,15 +34,20 @@ export default function HomePage() {
         </div>
 
         <div className="project-grid">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {featuredProjects.map((project, index) => (
+            <ProjectCard priority={index === 0}
+              key={project.id}
+              project={project}
+            />
           ))}
         </div>
       </section>
 
       <section id="top-albums">
         <div className="section-heading">
-          <p className="sub-eyebrow">02 / THE COLLECTION</p>
+          <p className="sub-eyebrow">
+            02 / THE COLLECTION
+          </p>
 
           <div className="top-albums-hero">
             <h2>On Rotation</h2>
@@ -46,11 +55,18 @@ export default function HomePage() {
         </div>
 
         <div className="album-grid">
-          {topAlbums.map((album) => (
-            <AlbumCard key={album.id} album={album} />
+          {albums.map((album) => (
+            <AlbumCard
+              key={album.id}
+              album={album}
+            />
           ))}
         </div>
       </section>
+
+      {loading && (
+        <p role="status">Loading collection...</p>
+      )}
     </main>
   );
 }

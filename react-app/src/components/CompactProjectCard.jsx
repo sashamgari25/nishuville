@@ -2,7 +2,7 @@
 import './CompactProjectCard.css';
 
 export default function CompactProjectCard({ project }) {
-  const destination = project.links.live || project.links.github;
+  const destination = project.links?.live || project.links?.github;
 
   const content = (
     <>

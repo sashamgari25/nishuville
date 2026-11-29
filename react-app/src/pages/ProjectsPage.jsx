@@ -1,13 +1,20 @@
 
-import { useEffect, useRef, useState } from 'react';;
+import { useEffect, useRef, useState } from 'react';
 
 import CompactProjectCard from '../components/CompactProjectCard.jsx';
-import { useContent } from '../context/ContentContext.js';
+import { subscribeToProjectDirectory } from '../services/publicContentQueries.js';
 
 import './ProjectsPage.css';
 
 export default function ProjectsPage() {
-  const { projects } = useContent();
+  const [projects, setProjects] = useState([]);
+  const [loadError, setLoadError] = useState('');
+  const [loadingProjects, setLoadingProjects] = useState(true);
+  useEffect(() => subscribeToProjectDirectory(
+    (items) => { setProjects(items); setLoadError(''); setLoadingProjects(false); },
+    (err) => { setLoadError(err.message); setLoadingProjects(false); }
+  ), []);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
 
@@ -157,6 +164,9 @@ export default function ProjectsPage() {
           </details>
         </div>
 
+        {loadingProjects && <p role="status">Loading projects…</p>}
+        {loadError && <p role="alert">Projects unavailable: {loadError}</p>}
+
         {/* Number of matching projects */}
         <p className="project-count" role="status">
           {filteredProjects.length}{' '}
@@ -167,7 +177,7 @@ export default function ProjectsPage() {
         </p>
 
         {/* Project grid */}
-        {filteredProjects.length > 0 ? (
+        {!loadingProjects && !loadError && filteredProjects.length > 0 ? (
           <div className="compact-project-grid">
             {filteredProjects.map((project) => (
               <CompactProjectCard
@@ -176,7 +186,7 @@ export default function ProjectsPage() {
               />
             ))}
           </div>
-        ) : (
+        ) : !loadingProjects && !loadError ? (
           <div className="project-empty">
             <p>No matching projects found.</p>
 
@@ -187,7 +197,7 @@ export default function ProjectsPage() {
               Clear filters
             </button>
           </div>
-        )}
+        ) : null}
       </section>
     </main>
   );

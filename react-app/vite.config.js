@@ -1,24 +1,21 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Local dev proxy identifies Nishuville to MusicBrainz, just like our
+// deployed Netlify function. The browser cannot set User-Agent itself.
 export default defineConfig({
-  plugins: [
-    react(),
-    {
-      name: 'admin-route',
-      configureServer(server) {
-        server.middlewares.use((req, res, next) => {
-          if (req.url === '/admin') {
-            res.writeHead(302, {
-              Location: '/admin/index.html'
-            });
-            res.end();
-            return;
-          }
-
-          next();
-        });
+  plugins: [react()],
+  server: {
+    proxy: {
+      '/api/musicbrainz': {
+        target: 'https://musicbrainz.org',
+        changeOrigin: true,
+        headers: { 'User-Agent': 'Nishuville/1.0 (https://nishuville.netlify.app)' },
+        rewrite(path) {
+          const apiPath = new URL(path, 'http://localhost').searchParams.get('path') ?? '';
+          return `/ws/2${apiPath}`;
+        }
       }
     }
-  ]
+  }
 });

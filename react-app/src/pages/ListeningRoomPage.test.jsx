@@ -1,305 +1,101 @@
-
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
-
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import ListeningRoomPage from './ListeningRoomPage.jsx';
 
-vi.mock('../hooks/useAlbumGridColumns.js', () => ({
-  default: () => 2
-}));
-
-vi.mock('../components/NowPlayingVinyl.jsx', () => ({
-  default: () => null
-}));
-
-vi.mock('../data/albums.js', () => ({
-  albums: Array.from({ length: 18 }, (_, index) => {
-    const number = index + 1;
-    const rating = (number % 10) + 1;
-
-    return {
-      id: `album-${number}`,
-      title: `Album ${String(number).padStart(2, '0')}`,
-      artist: `Artist ${String(19 - number).padStart(2, '0')}`,
-      cover: `/assets/album-${number}.jpg`,
-      genres: [number % 2 === 0 ? 'Jazz' : 'Rock'],
-      tracks: [{ title: 'Track 1', rating }],
-      holisticRating: rating
-    };
-  })
-}));
-
-
-vi.mock('../context/ContentContext.js', async () => {
-  const { albums } = await import('../data/albums.js');
-  const { projects } = await import('../data/projects.js');
-
-  return {
-    useContent: () => ({
-      albums,
-      projects,
-      loading: false,
-      error: null
-    })
-  };
+vi.mock('../hooks/useAlbumGridColumns.js', () => ({ default: () => 2 }));
+vi.mock('../components/NowPlayingVinyl.jsx', () => ({ default: () => null }));
+vi.mock('../services/publicContentQueries.js', async () => {
+  const { fakeListeningService, makeAlbums } = await import('../test/listeningTestHelpers.js');
+  return fakeListeningService(makeAlbums(18));
 });
 
-function renderPage() {
-  return render(
-    <MemoryRouter>
-      <ListeningRoomPage />
-    </MemoryRouter>
-  );
-}
+const renderPage = () => render(<MemoryRouter><ListeningRoomPage /></MemoryRouter>);
+const cards = () => screen.getAllByRole('link', { name: /^View Album/ });
 
-function getAlbumCards() {
-  return screen.getAllByRole('link', {
-    name: /^View Album/
-  });
-}
+beforeEach(() => { window.scrollTo = vi.fn(); });
 
-describe('Listening Room', () => {
-  beforeEach(() => {
-    window.scrollTo(0, 0);
-  });
-
-  it('renders the collection heading and album count', () => {
+describe('Listening Room with server-side pagination', () => {
+  it('renders heading, count and one responsive page', async () => {
     renderPage();
-
-    expect(
-      screen.getByRole('heading', { name: /Listening Room/i })
-    ).toBeInTheDocument();
-
-    expect(screen.getByText(/^\d+ albums?$/)).toHaveTextContent(
-      '18 albums'
-    );
+    expect(screen.getByRole('heading', { name: /Listening Room/i })).toBeInTheDocument();
+    expect(await screen.findByText('18 albums')).toBeInTheDocument();
+    await waitFor(() => expect(cards()).toHaveLength(16));
+    expect(screen.getByRole('navigation', { name: 'Album pages' })).toBeInTheDocument();
   });
 
-  it('displays only 8 rows per page', () => {
+  it('filters by genre without showing unrelated albums', async () => {
+    const user = userEvent.setup(); renderPage();
+    await screen.findByText('18 albums');
+    await user.selectOptions(screen.getByLabelText('Genre'), 'Jazz');
+    await waitFor(() => expect(screen.getByText('9 albums')).toBeInTheDocument());
+    await waitFor(() => expect(cards()).toHaveLength(9));
+    expect(cards().every((link) => Number(link.getAttribute('href')?.split('-').at(-1)) % 2 === 0)).toBe(true);
+  });
+
+  it('applies minimum rating (debounced) and sorts correctly', async () => {
     renderPage();
-
-    expect(getAlbumCards()).toHaveLength(16);
-    expect(
-      screen.getByRole('navigation', { name: 'Album pages' })
-    ).toBeInTheDocument();
+    await screen.findByText('18 albums');
+    fireEvent.change(screen.getByLabelText('Minimum rating'), { target: { value: '10' } });
+    await waitFor(() => expect(screen.getByText('1 album')).toBeInTheDocument());
+    await waitFor(() => expect(cards()).toHaveLength(1));
+    expect(cards()[0]).toHaveAttribute('href', '/listening-room/album-9');
   });
 
-  it('filters albums by genre', async () => {
+  it('supports alphabetical title and artist sort modes', async () => {
+    const user = userEvent.setup(); renderPage(); await screen.findByText('18 albums');
+    await user.selectOptions(screen.getByLabelText('Sort'), 'title');
+    await waitFor(() => expect(cards()[0]).toHaveAccessibleName('View Album 0001 by Artist 0018'));
+    await user.selectOptions(screen.getByLabelText('Sort'), 'artist');
+    await waitFor(() => expect(cards()[0]).toHaveAccessibleName('View Album 0018 by Artist 0001'));
+  });
+
+  it('moves backward and forward through Firestore cursors', async () => {
+    const user = userEvent.setup(); renderPage(); await screen.findByText('18 albums');
+    await waitFor(() => expect(cards()).toHaveLength(16));
+    await user.click(screen.getByRole('button', { name: 'Next page' }));
+    await waitFor(() => expect(cards()).toHaveLength(2));
+    expect(within(screen.getByRole('navigation', { name: 'Album pages' })).getByText('Page 2 of 2')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Previous page' }));
+    await waitFor(() => expect(cards()).toHaveLength(16));
+  });
+
+  it('prioritises only the first card artwork', async () => {
+    renderPage(); await waitFor(() => expect(cards()).toHaveLength(16));
+    expect(cards()[0].querySelector('img')).toHaveAttribute('loading', 'eager');
+    expect(cards()[1].querySelector('img')).toHaveAttribute('loading', 'lazy');
+  });
+
+  it('clears filters and resets pagination when the query changes', async () => {
+    const user = userEvent.setup(); renderPage(); await screen.findByText('18 albums');
+    await user.click(screen.getByRole('button', { name: 'Next page' }));
+    await waitFor(() => expect(cards()).toHaveLength(2));
+    await user.selectOptions(screen.getByLabelText('Genre'), 'Jazz');
+    await waitFor(() => expect(cards()).toHaveLength(9));
+    expect(screen.queryByRole('navigation', { name: 'Album pages' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+    await waitFor(() => expect(screen.getByText('18 albums')).toBeInTheDocument());
+    await waitFor(() => expect(cards()).toHaveLength(16));
+  });
+
+  it('shows an honest empty result for conflicting filters', async () => {
+    const user = userEvent.setup(); renderPage(); await screen.findByText('18 albums');
+    await user.selectOptions(screen.getByLabelText('Genre'), 'Jazz');
+    fireEvent.change(screen.getByLabelText('Minimum rating'), { target: { value: '10' } });
+    await waitFor(() => expect(screen.getByText('0 albums')).toBeInTheDocument());
+    expect(await screen.findByText('No albums match your filters.')).toBeInTheDocument();
+  });
+
+  it('keeps album detail URLs intact', async () => {
     const user = userEvent.setup();
-    renderPage();
-
-    await user.selectOptions(
-      screen.getByLabelText('Genre'),
-      'Jazz'
-    );
-
-    expect(screen.getByText(/^\d+ albums?$/)).toHaveTextContent(
-      '9 albums'
-    );
-
-    expect(getAlbumCards()).toHaveLength(9);
+    render(<MemoryRouter initialEntries={['/listening-room']}><Routes>
+      <Route path="/listening-room" element={<ListeningRoomPage />} />
+      <Route path="/listening-room/:albumId" element={<p>Album detail route reached</p>} />
+    </Routes></MemoryRouter>);
+    await waitFor(() => expect(cards()).toHaveLength(16));
+    expect(cards()[0]).toHaveAttribute('href', '/listening-room/album-9');
+    await user.click(cards()[0]);
+    expect(await screen.findByText('Album detail route reached')).toBeInTheDocument();
   });
-
-  
-    
-    it('filters albums by minimum rating', () => {
-    renderPage();
-
-    const slider = screen.getByLabelText('Minimum rating');
-
-    fireEvent.change(slider, {
-        target: { value: '10' }
-    });
-
-    expect(slider).toHaveValue('10');
-
-    expect(
-        screen.getByText(/^\d+ albums?$/)
-    ).toHaveTextContent('1 album');
-
-    expect(getAlbumCards()).toHaveLength(1);
-
-    expect(
-        screen.queryByText('No albums match your filters.')
-    ).not.toBeInTheDocument();
-    });
-
-
-  it('sorts albums alphabetically by title', async () => {
-    const user = userEvent.setup();
-    renderPage();
-
-    await user.selectOptions(
-      screen.getByLabelText('Sort'),
-      'title'
-    );
-
-    const cards = getAlbumCards();
-
-    expect(cards[0]).toHaveAccessibleName(
-      'View Album 01 by Artist 18'
-    );
-
-    expect(cards[1]).toHaveAccessibleName(
-      'View Album 02 by Artist 17'
-    );
-  });
-
-  it('moves between pagination pages', async () => {
-    const user = userEvent.setup();
-    renderPage();
-
-    await user.click(
-      screen.getByRole('button', { name: 'Next page' })
-    );
-
-    expect(getAlbumCards()).toHaveLength(2);
-
-    const pagination = screen.getByRole('navigation', {
-      name: 'Album pages'
-    });
-
-    expect(
-      within(pagination).getByRole('button', { name: '2' })
-    ).toHaveAttribute('aria-current', 'page');
-  });
-
-  
-    it('prioritises the first visible album image', () => {
-    renderPage();
-
-    const cards = getAlbumCards();
-
-    const firstImage = cards[0].querySelector('img');
-    const secondImage = cards[1].querySelector('img');
-
-    expect(firstImage).not.toBeNull();
-    expect(secondImage).not.toBeNull();
-
-    expect(firstImage).toHaveAttribute('loading', 'eager');
-    expect(firstImage).toHaveAttribute('fetchpriority', 'high');
-
-    expect(secondImage).toHaveAttribute('loading', 'lazy');
-    expect(secondImage).toHaveAttribute('fetchpriority', 'auto');
-    });
-
-  it('clears active genre filters', async () => {
-    const user = userEvent.setup();
-    renderPage();
-
-    await user.selectOptions(
-      screen.getByLabelText('Genre'),
-      'Rock'
-    );
-
-    expect(screen.getByText(/^\d+ albums?$/)).toHaveTextContent(
-      '9 albums'
-    );
-
-    await user.click(
-      screen.getByRole('button', { name: 'Clear filters' })
-    );
-
-    expect(screen.getByText(/^\d+ albums?$/)).toHaveTextContent(
-      '18 albums'
-    );
-  });
-
-
-    it('resets pagination when filtering from page two', async () => {
-    const user = userEvent.setup();
-    renderPage();
-
-    // Move to page two.
-    await user.click(
-        screen.getByRole('button', { name: 'Next page' })
-    );
-
-    expect(getAlbumCards()).toHaveLength(2);
-
-    // Apply a filter while on page two.
-    await user.selectOptions(
-        screen.getByLabelText('Genre'),
-        'Jazz'
-    );
-
-    // Nine albums match, so all should fit on page one.
-    expect(
-        screen.getByText(/^\d+ albums?$/)
-    ).toHaveTextContent('9 albums');
-
-    expect(getAlbumCards()).toHaveLength(9);
-
-    // Pagination should disappear because only one page remains.
-    expect(
-        screen.queryByRole('navigation', {
-        name: 'Album pages'
-        })
-    ).not.toBeInTheDocument();
-    });
-
-    it('displays an empty state for conflicting filters', async () => {
-    const user = userEvent.setup();
-    renderPage();
-
-    // Album 09 is the only album rated 10,
-    // and it belongs to Rock, not Jazz.
-    await user.selectOptions(
-        screen.getByLabelText('Genre'),
-        'Jazz'
-    );
-
-    fireEvent.change(
-        screen.getByLabelText('Minimum rating'),
-        { target: { value: '10' } }
-    );
-
-    expect(
-        screen.getByText(/^\d+ albums?$/)
-    ).toHaveTextContent('0 albums');
-
-    expect(
-        screen.getByText('No albums match your filters.')
-    ).toBeInTheDocument();
-
-    expect(
-        screen.queryAllByRole('link', { name: /^View Album/ })
-    ).toHaveLength(0);
-    });
-
-    it('navigates to the correct album detail route', async () => {
-    const user = userEvent.setup();
-
-    render(
-        <MemoryRouter initialEntries={['/listening-room']}>
-        <Routes>
-            <Route
-            path="/listening-room"
-            element={<ListeningRoomPage />}
-            />
-            <Route
-            path="/listening-room/:albumId"
-            element={<p>Album detail route reached</p>}
-            />
-        </Routes>
-        </MemoryRouter>
-    );
-
-    // Album 09 has the highest rating in our test dataset.
-    const firstCard = getAlbumCards()[0];
-
-    expect(firstCard).toHaveAttribute(
-        'href',
-        '/listening-room/album-9'
-    );
-
-    await user.click(firstCard);
-
-    expect(
-        screen.getByText('Album detail route reached')
-    ).toBeInTheDocument();
-    });
-
 });

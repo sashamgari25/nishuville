@@ -1,0 +1,157 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "albums",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "searchPrefixes",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "titleSort",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "projects",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "searchPrefixes",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "titleSort",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "projects",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "featured",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "number",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "albums",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "browseKeys",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "ratingSortHigh",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "titleSort",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "albums",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "browseKeys",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "ratingSortLow",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "titleSort",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "albums",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "browseKeys",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "artistSort",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "titleSort",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "albums",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "browseKeys",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "titleSort",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "albums",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "ratingSortHigh",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "titleSort",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "albums",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "ratingSortLow",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "titleSort",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "albums",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "artistSort",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "titleSort",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

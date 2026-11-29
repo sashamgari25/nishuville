@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Replace the placeholder with your Firebase Authentication UID.
+    // Never use the front-end check as a substitute for these rules.
+    function isOwner() {
+      return request.auth != null && request.auth.uid == "lhDu0YHyykZVwX8IWui0ucFif3q1";
+    }
+    match /albums/{albumId} {
+      allow read: if true;
+      allow create, update, delete: if isOwner();
+    }
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update, delete: if isOwner();
+    }
+    match /siteMetadata/{metadataId} {
+      allow read: if metadataId == 'listening-room';
+      allow write: if metadataId == 'listening-room' && isOwner();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
